@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#F8F4EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#F8F4EE; --linen:#F0E9E0; --sand:#E4D8CA; --taupe:#9B8878; --mocha:#5E4E44;
@@ -501,6 +501,17 @@ footer h4{font-size:13px;letter-spacing:.14em;font-weight:500}
 /* hero visuals appear without effects */
 .hero .arch.main{clip-path:none!important}.hero .badge{opacity:1!important;scale:1!important;transition:none!important}
 @media (max-width:760px){body{font-size:17px}.svc p,.pillar p,.step p{font-size:16px}}
+
+/* ===== Hero headline: bold, on-brand, animated ===== */
+.hero .h-title{font-weight:700;font-size:clamp(50px,6.4vw,94px);line-height:1.02;letter-spacing:-.025em;color:var(--ink);margin:18px 0 26px}
+.hero .h-title em{display:block;width:fit-content;position:relative;font-weight:600;font-style:italic;color:var(--bordeaux);letter-spacing:-.02em;padding-bottom:.12em}
+.hero .h-title em::after{content:"";position:absolute;left:.04em;right:.1em;bottom:0;height:.07em;min-height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#D9BC84 60%,var(--gold));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.65,0,.35,1) 1.05s}
+body.ready .hero .h-title em::after{transform:scaleX(1)}
+.hero .h-title .w{padding:0 .07em .1em 0;margin:0 -.07em -.1em 0}
+.hero .h-title .w>span{transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.hero .h-title em .w>span{color:var(--bordeaux)}
+@media (max-width:640px){.hero .h-title{font-size:clamp(46px,13vw,60px)}}
+@media (prefers-reduced-motion:reduce){.hero .h-title .w>span{transform:none!important}.hero .h-title em::after{transform:scaleX(1)!important;transition:none}}
 </style>
 </head>
 <body class="intro-lock">
@@ -848,7 +859,7 @@ else{ requestAnimationFrame(()=>intro.classList.add('go'));
 // split hero title into words
 const h1=document.querySelector('.hero .h-title');
 function wrap(node){[...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return;} const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=p;w.appendChild(i);f.appendChild(w);}); n.replaceWith(f);} else if(n.nodeType===1) wrap(n); });}
-if(h1){wrap(h1); h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.1+i*.07)+'s');}
+if(h1){wrap(h1); h1.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.15+i*.14)+'s');}
 // live pill
 const pill=document.getElementById('heroPill');
 if(pill){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Casablanca'})); const d=now.getDay(), m=now.getHours()*60+now.getMinutes();

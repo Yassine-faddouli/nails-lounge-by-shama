@@ -41,11 +41,11 @@ section{position:relative}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:all .45s var(--ease);white-space:nowrap}
 .btn svg{width:18px;height:18px}
 .btn-dark{background:var(--ink);color:var(--ivory)}
-.btn-dark:hover{background:var(--bordeaux);transform:translateY(-2px);box-shadow:0 18px 40px -16px rgba(106,29,43,.6)}
+.btn-dark:hover{box-shadow:0 14px 30px -18px rgba(106,29,43,.55)}
 .btn-line{border:1px solid rgba(35,28,25,.25)}
 .btn-line:hover{border-color:var(--ink);background:var(--ink);color:var(--ivory)}
 .btn-light{background:var(--ivory);color:var(--ink)}
-.btn-light:hover{background:var(--blush);transform:translateY(-2px)}
+.btn-light:hover{background:var(--blush)}
 .link{font-size:13px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px;transition:color .3s}
 .link:hover{color:var(--bordeaux)}
 
@@ -806,10 +806,6 @@ if(fine&&!RM){const c=document.querySelector('.cur'), r=document.querySelector('
 const hv=document.querySelector('.hero-visual');
 if(hv&&fine&&!RM){document.querySelector('.hero').addEventListener('mousemove',e=>{const px=e.clientX/innerWidth-.5, py=e.clientY/innerHeight-.5;
   hv.querySelector('.arch.main').style.translate=`${px*10}px ${py*10}px`; hv.querySelector('.arch.small').style.translate=`${px*-22}px ${py*-22}px`; hv.querySelector('.badge').style.translate=`${px*18}px ${py*18}px`;});}
-// magnetic buttons
-if(fine&&!RM) document.querySelectorAll('.btn').forEach(b=>{b.classList.add('mag');
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(); b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});
-  b.addEventListener('mouseleave',()=>b.style.transform='');});
 // card tilt
 if(fine&&!RM) document.querySelectorAll('.svc,.formula').forEach(c=>{c.classList.add('tilt');
   c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; c.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-6px)`;});
